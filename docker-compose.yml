@@ -1,0 +1,127 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: educore-postgres
+    environment:
+      POSTGRES_DB: educore
+      POSTGRES_USER: educore
+      POSTGRES_PASSWORD: educore
+    # Host port omitted by default to avoid conflicts; API reaches DB via Docker network.
+    # Uncomment if you need host tools (psql) against this instance:
+    # ports:
+    #   - "5434:5432"
+    volumes:
+      - educore_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U educore -d educore"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - default
+
+  redis:
+    image: redis:7-alpine
+    container_name: educore-redis
+    # ports:
+    #   - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - default
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: educore-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: educore
+      RABBITMQ_DEFAULT_PASS: educore
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: educore-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: educore
+      MINIO_ROOT_PASSWORD: educoresecret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - educore_minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: educore-mailpit
+    ports:
+      - "1026:1025"
+      - "8026:8025"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: educore-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: educore
+      DB_USER: educore
+      DB_PASSWORD: educore
+      REDIS_HOST: redis
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: educore
+      RABBITMQ_PASSWORD: educore
+      JWT_SECRET: EduCoreDockerSecretKeyMustBeAtLeast256BitsLongForHS256!!
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000,http://localhost
+      MINIO_ENDPOINT: http://minio:9000
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: educore-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  educore_pgdata:
+  educore_minio:

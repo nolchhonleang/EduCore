@@ -1,0 +1,50 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/data/
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.turbo/
+
+# Logs / temp / caches
+*.log
+logs/
+tmp/
+.temp/
+.cache/
+*.tsbuildinfo
+
+# Docker volume leftovers / local data
+data/
+backups/
+
+# Local audit scratch
+docs/audit/*-latest.log
+
+# Agent / editor scratch
+.cursor/
+agent-tools/

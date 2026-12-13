@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="EduCore">
+  <defs>
+    <linearGradient id="ec-frame" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A2740"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="ec-blue" x1="14" y1="22" x2="34" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#1D5FD4"/>
+    </linearGradient>
+    <linearGradient id="ec-teal" x1="30" y1="24" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="ec-cap" x1="16" y1="10" x2="48" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BFDBFE"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ec-frame)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="rgba(147,197,253,0.35)" stroke-width="1.5"/>
+  <!-- Cap -->
+  <path d="M16 23L32 13.5 48 23 32 31.2 16 23Z" fill="url(#ec-cap)"/>
+  <path d="M43.5 25v5.8c0 1.4-5.1 2.5-11.5 2.5S20.5 32.2 20.5 30.8V25" stroke="#DBEAFE" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M46.5 24.2v7.5" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="46.5" cy="33" r="2" fill="#F8FAFC"/>
+  <!-- Book / core -->
+  <path d="M32 32c-3.6 1.8-10 3.8-14.8 4.2V52c5.2-.6 11.2-2.8 14.8-5.2V32Z" fill="url(#ec-blue)"/>
+  <path d="M32 32c3.6 1.8 10 3.8 14.8 4.2V52c-5.2-.6-11.2-2.8-14.8-5.2V32Z" fill="url(#ec-teal)"/>
+  <path d="M32 32.2v14.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M20 39h8.2M20.6 43.2h6.8M21.4 47.2h5" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M35.8 39H44M36.6 43.2h6.8M37.4 47.2h5" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
